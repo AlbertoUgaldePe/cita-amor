@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra cita 💜</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd6e8,#c8b6ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.container{
+    width:90%;
+    max-width:450px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 20px 40px #0003;
+    animation:aparecer 1s;
+}
+
+
+h1{
+    color:#8b5cf6;
+}
+
+
+img{
+    width:120px;
+    border-radius:50%;
+    margin:20px;
+}
+
+
+button{
+    border:none;
+    padding:15px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:17px;
+    margin:10px;
+    transition:.3s;
+}
+
+
+#si{
+    background:#8b5cf6;
+    color:white;
+}
+
+
+#no{
+    background:#ff5c8a;
+    color:white;
+    position:absolute;
+}
+
+
+.option{
+    background:#f3e8ff;
+    width:100%;
+    margin:10px 0;
+}
+
+
+.hidden{
+    display:none;
+}
+
+
+.heart{
+    position:absolute;
+    animation:subir 6s linear infinite;
+}
+
+
+@keyframes subir{
+
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(-20vh);
+opacity:0;
+}
+
+}
+
+
+@keyframes aparecer{
+
+from{
+transform:scale(.7);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container" id="inicio">
+
+<h1>💜 Hola amor 💜</h1>
+
+<img src="https://media.tenor.com/0AVbKGY_MxMAAAAj/cat.gif">
+
+<h2>
+¿Quieres tener una cita conmigo? 🥺
+</h2>
+
+
+<button id="si">
+SÍ 💖
+</button>
+
+
+<button id="no">
+No 😢
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="container hidden" id="agenda">
+
+
+<h1>✨ Cita confirmada ✨</h1>
+
+
+<img src="https://media.tenor.com/4b7QJrYp8YAAAAAj/love-cat.gif">
+
+
+<h2>
+Elige nuestro plan 💕
+</h2>
+
+
+
+<button class="option">
+🌙 Paseo nocturno + hablar de todo
+</button>
+
+
+<button class="option">
+🎵 Hacer playlist juntos hasta tarde
+</button>
+
+
+<button class="option">
+🎲 Juegos + muchas risas
+</button>
+
+
+<button class="option">
+⭐ Ver estrellas en un lugar especial
+</button>
+
+
+</div>
+
+
+
+
+<div class="container hidden" id="final">
+
+
+<h1>
+🥰 Perfecto
+</h1>
+
+<h2>
+Entonces queda nuestra cita 💜
+</h2>
+
+
+<p>
+Prometo hacer que sea un día bonito contigo ✨
+</p>
+
+
+<h1>
+❤️
+</h1>
+
+</div>
+
+
+
+<script>
+
+
+const botonNo=document.getElementById("no");
+
+
+botonNo.addEventListener("mouseover",mover);
+
+botonNo.addEventListener("touchstart",mover);
+
+
+function mover(){
+
+let x=Math.random()*250-125;
+let y=Math.random()*250-125;
+
+
+botonNo.style.transform=
+`translate(${x}px,${y}px)`;
+
+}
+
+
+
+
+
+document.getElementById("si")
+.onclick=function(){
+
+
+document.getElementById("inicio")
+.classList.add("hidden");
+
+
+document.getElementById("agenda")
+.classList.remove("hidden");
+
+
+}
+
+
+
+
+
+let opciones=document.querySelectorAll(".option");
+
+
+opciones.forEach(btn=>{
+
+
+btn.onclick=function(){
+
+
+document.getElementById("agenda")
+.classList.add("hidden");
+
+
+document.getElementById("final")
+.classList.remove("hidden");
+
+
+crearCorazones();
+
+
+}
+
+
+});
+
+
+
+
+function crearCorazones(){
+
+
+setInterval(()=>{
+
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💜";
+
+
+h.style.left=Math.random()*100+"%";
+
+h.style.fontSize=
+20+Math.random()*30+"px";
+
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+h.remove();
+},6000)
+
+
+
+},300);
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
